@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhadresh Jataniya | Finance Portfolio</title>
+  <meta name="description" content="Portfolio website of Bhadresh Jataniya, a finance graduate focused on market analytics, financial analysis, and wealth planning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070d18;
+      --bg-soft: #0e1726;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-hover: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(212, 175, 85, 0.15);
+      --card-border-hover: rgba(212, 175, 85, 0.35);
+      --text: #f0f2f8;
+      --muted: #9ba5b8;
+      --accent: #c9952e;
+      --accent-2: #f0cf85;
+      --accent-glow: rgba(212, 169, 79, 0.3);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 16px 48px rgba(212, 169, 79, 0.15);
+      --radius: 20px;
+      --max-width: 1180px;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Scroll Progress Bar ─── */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+      z-index: 9999;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* ─── Animated Canvas Background ─── */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Global background glow layers ─── */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 10%, rgba(212, 169, 79, 0.1), transparent),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(212, 169, 79, 0.06), transparent),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(20, 30, 55, 0.6), transparent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 50%, var(--accent-2) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s ease-in-out infinite;
+      letter-spacing: -0.3px;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 200% center; }
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 720px;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: 1px solid rgba(240, 207, 133, 0.2);
+      border-radius: 999px;
+      background: rgba(212, 169, 79, 0.06);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(240, 207, 133, 0.1), transparent);
+      animation: badgeSweep 3s ease-in-out infinite;
+    }
+
+    @keyframes badgeSweep {
+      0% { transform: translateX(-100%); }
+      50%, 100% { transform: translateX(100%); }
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation: pulse 2s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
+    }
+
+    /* ─── Card System ─── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 207, 133, 0.3), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    /* ─── Navigation ─── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 13, 24, 0.85);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid rgba(212, 175, 85, 0.08);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(7, 13, 24, 0.95);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-inner {
+      width: min(94%, var(--max-width));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--accent-2);
+      transition: var(--transition);
+    }
+
+    .brand:hover {
+      text-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--accent-2);
+      border-radius: 2px;
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-2);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 20px;
+    }
+
+    .nav-links a.active {
+      color: var(--accent-2);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 215, 130, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.06;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent-2), #fff, var(--accent-2));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .hero-intro {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      border: 1px solid transparent;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #09111c;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(212, 169, 79, 0.3);
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 215, 130, 0.2);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+      background: rgba(212, 169, 79, 0.06);
+      transform: translateY(-3px);
+    }
+
+    /* ─── Hero Card ─── */
+    .hero-card {
+      padding: 32px;
+    }
+
+    .profile-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08111d;
+      font-size: 2rem;
+      font-weight: 800;
+      font-family: var(--font-display);
+      margin-bottom: 22px;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .profile-circle::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(240, 207, 133, 0.2);
+      animation: pulseRing 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0; }
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .info-item:hover {
+      border-color: rgba(212, 169, 79, 0.2);
+      background: rgba(212, 169, 79, 0.04);
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ─── Stats Bar ─── */
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ─── About ─── */
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .content-card {
+      padding: 32px;
+    }
+
+    .content-card p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .highlight-box {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 215, 130, 0.1);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .highlight-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 169, 79, 0.2), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .highlight-box:hover {
+      border-color: rgba(212, 169, 79, 0.25);
+      background: rgba(212, 169, 79, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .highlight-box:hover::before {
+      opacity: 1;
+    }
+
+    .highlight-box h4 {
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .highlight-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ─── Icon decorations ─── */
+    .highlight-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212, 169, 79, 0.12), rgba(212, 169, 79, 0.04));
+      border: 1px solid rgba(212, 169, 79, 0.15);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    /* ─── Timeline ─── */
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      padding: 28px 28px 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent), transparent);
+      border-radius: 10px;
+    }
+
+    .timeline-item h3 {
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .timeline-item .meta {
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .timeline-item p,
+    .timeline-item li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-item ul {
+      padding-left: 18px;
+      margin-top: 12px;
+    }
+
+    .timeline-item li {
+      margin-bottom: 6px;
+    }
+
+    .timeline-item li::marker {
+      color: var(--accent);
+    }
+
+    /* ─── Grids ─── */
+    .education-grid,
+    .projects-grid,
+    .skills-grid,
+    .achievement-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .education-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .achievement-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* ─── Card variants ─── */
+    .edu-card,
+    .project-card,
+    .skill-card,
+    .achievement-card,
+    .contact-card {
+      padding: 28px;
+    }
+
+    .edu-card h3,
+    .project-card h3,
+    .skill-card h3,
+    .achievement-card h3,
+    .contact-card h3 {
+      color: var(--accent-2);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .edu-card p,
+    .project-card p,
+    .skill-card p,
+    .achievement-card p,
+    .contact-card p,
+    .contact-card a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Card icons */
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 169, 79, 0.15), rgba(212, 169, 79, 0.05));
+      border: 1px solid rgba(212, 169, 79, 0.15);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .card:hover .card-icon {
+      background: linear-gradient(135deg, rgba(212, 169, 79, 0.25), rgba(212, 169, 79, 0.1));
+      transform: scale(1.05);
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 130, 0.15);
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      background: rgba(212, 169, 79, 0.06);
+      transition: var(--transition);
+    }
+
+    .card:hover .project-tag {
+      border-color: rgba(212, 169, 79, 0.3);
+      background: rgba(212, 169, 79, 0.1);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .skill-tags span {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(212, 169, 79, 0.06);
+      border: 1px solid rgba(212, 169, 79, 0.15);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .skill-tags span:hover {
+      background: rgba(212, 169, 79, 0.15);
+      border-color: rgba(212, 169, 79, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Contact ─── */
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: rgba(212, 169, 79, 0.2);
+      background: rgba(212, 169, 79, 0.04);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    /* ─── Achievement card number ─── */
+    .achievement-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08111d;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      padding: 32px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 215, 130, 0.08);
+      position: relative;
+      z-index: 2;
+      font-size: 0.9rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    /* ─── Animations ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays for children */
+    .stagger > :nth-child(1) { transition-delay: 0s; }
+    .stagger > :nth-child(2) { transition-delay: 0.1s; }
+    .stagger > :nth-child(3) { transition-delay: 0.2s; }
+    .stagger > :nth-child(4) { transition-delay: 0.3s; }
+    .stagger > :nth-child(5) { transition-delay: 0.35s; }
+    .stagger > :nth-child(6) { transition-delay: 0.4s; }
+    .stagger > :nth-child(7) { transition-delay: 0.45s; }
+
+    /* Divider between sections */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 3px;
+      margin: 12px 0 0;
+      opacity: 0.6;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .education-grid,
+      .projects-grid,
+      .skills-grid,
+      .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 20px 24px;
+        background: rgba(7, 13, 24, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(212, 175, 85, 0.1);
+        gap: 2px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        padding: 12px 14px;
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* ─── Selection color ─── */
+    ::selection {
+      background: rgba(212, 169, 79, 0.3);
+      color: #fff;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 169, 79, 0.2);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 169, 79, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Particle canvas background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Background glow -->
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#home" class="brand">BJ</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="fade-up">
+          <div class="badge"><span class="badge-dot"></span> Finance Portfolio</div>
+          <h1>Hi, I'm <span>Bhadresh Jataniya</span></h1>
+          <p>
+            A highly driven finance graduate with interest in market analytics, financial analysis, wealth planning,
+            and business profitability. I aim to contribute analytical thinking and financial knowledge to a dynamic organization.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary"><span>Get in Touch →</span></a>
+            <a href="#education" class="btn btn-secondary">View Education</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number" data-count="7">0</div>
+              <div class="stat-label">Certifications</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-count="73" data-suffix="%">0</div>
+              <div class="stat-label">BFM Score</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-count="4" data-suffix="+">0</div>
+              <div class="stat-label">Focus Areas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card card fade-up">
+          <div class="profile-circle">BJ</div>
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Location</strong>
+              Dwarka, Gujarat, India
+            </div>
+            <div class="info-item">
+              <strong>Phone</strong>
+              <a href="tel:8866608434">8866608434</a>
+            </div>
+            <div class="info-item">
+              <strong>Email</strong>
+              <a href="mailto:bhadreshjatania@gmail.com">bhadreshjatania@gmail.com</a>
+            </div>
+            <div class="info-item">
+              <strong>Focus Areas</strong>
+              Financial Markets, Market Analytics, Fundamental Analysis, Wealth Planning
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> About Me</div>
+        <h2 class="section-title fade-up">Finance-focused, analytical, and career-driven</h2>
+        <p class="section-subtitle fade-up">
+          I am a recent graduate in Financial Markets with a strong academic foundation and practical exposure through advisory work.
+          My interest lies in applying finance knowledge to help organizations improve decision-making and profitability.
+        </p>
+
+        <div class="about-grid">
+          <div class="content-card card fade-up">
+            <p>
+              I bring a growing understanding of <strong>financial markets</strong>, <strong>investment analysis</strong>,
+              and <strong>consumer behavior</strong>. My coursework and certifications have strengthened my ability to
+              read financial statements, understand market trends, and support wealth planning decisions.
+            </p>
+            <p style="margin-top: 16px;">
+              Along with finance knowledge, I am comfortable using <strong>Basic Excel</strong> and
+              <strong>PowerPoint presentations</strong> to organize information and communicate insights clearly.
+            </p>
+
+            <div class="highlights stagger">
+              <div class="highlight-box fade-up">
+                <div class="highlight-icon">🎓</div>
+                <h4>Academic Strength</h4>
+                <p>Bachelor's in Financial Markets with 73.45% from Mumbai University.</p>
+              </div>
+              <div class="highlight-box fade-up">
+                <div class="highlight-icon">📊</div>
+                <h4>Professional Interest</h4>
+                <p>Focused on market analytics, profitability improvement, and financial evaluation.</p>
+              </div>
+              <div class="highlight-box fade-up">
+                <div class="highlight-icon">📚</div>
+                <h4>Ongoing Learning</h4>
+                <p>Pursuing CFA to deepen professional knowledge in finance and investment.</p>
+              </div>
+              <div class="highlight-box fade-up">
+                <div class="highlight-icon">💼</div>
+                <h4>Practical Exposure</h4>
+                <p>Worked as an advisor-consultant with LIC, building client-facing and finance-related experience.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card card fade-up">
+            <h3 style="color: var(--accent-2); margin-bottom: 14px; font-family: var(--font-display);">Profile Summary</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Career Objective</strong>
+                Seeking a full-time role in finance where I can contribute market knowledge and analytical ability.
+              </div>
+              <div class="contact-item">
+                <strong>Primary Strengths</strong>
+                Financial statement analysis, mutual fund awareness, technical and fundamental analysis.
+              </div>
+              <div class="contact-item">
+                <strong>Work Style</strong>
+                Dedicated, structured, eager to learn, and focused on measurable outcomes.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIENCE ═══ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Experience</div>
+        <h2 class="section-title fade-up">Professional experience</h2>
+        <p class="section-subtitle fade-up">
+          My work exposure reflects an early foundation in financial advisory and client-oriented consulting.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item card fade-up">
+            <h3>Advisor - Consultant</h3>
+            <div class="meta">LIC  ·  Oct 2025 — Jan 2026</div>
+            <p>
+              Worked in an advisory capacity, supporting finance-related consultations and interacting with clients on
+              financial products and planning-oriented discussions.
+            </p>
+            <ul>
+              <li>Assisted in communicating financial product value to clients.</li>
+              <li>Built confidence in professional communication and consultation.</li>
+              <li>Gained practical exposure to client needs, trust-building, and financial guidance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Education</div>
+        <h2 class="section-title fade-up">Academic background</h2>
+        <p class="section-subtitle fade-up">
+          A strong academic record in financial markets supported by continuing professional development.
+        </p>
+
+        <div class="education-grid stagger">
+          <div class="edu-card card fade-up">
+            <div class="card-icon">📖</div>
+            <h3>Pursuing CFA</h3>
+            <p>
+              Currently pursuing CFA studies to strengthen expertise in investment management, financial analysis,
+              and professional finance practices.
+            </p>
+          </div>
+
+          <div class="edu-card card fade-up">
+            <div class="card-icon">🎓</div>
+            <h3>Bachelor's in Financial Markets</h3>
+            <p><strong>Mumbai University</strong></p>
+            <p>Score: 73.45%</p>
+            <p style="margin-top: 10px;">
+              Built foundational knowledge in markets, analysis, finance concepts, and investment-related subjects.
+            </p>
+          </div>
+
+          <div class="edu-card card fade-up">
+            <div class="card-icon">🏫</div>
+            <h3>12th and 10th</h3>
+            <p><strong>KES Shroff College</strong> — 12th — 66%</p>
+            <p style="margin-top: 8px;"><strong>Maharashtra State Board</strong> — 10th — 75.60%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Projects</div>
+        <h2 class="section-title fade-up">Portfolio project highlights</h2>
+        <p class="section-subtitle fade-up">
+          Academic and skill-based strengths presented through structured project work.
+        </p>
+
+        <div class="projects-grid stagger">
+          <div class="project-card card fade-up">
+            <div class="card-icon">📑</div>
+            <h3>Financial Statement Analysis Study</h3>
+            <p>
+              Conducted structured analysis of financial statements to understand business performance, profitability,
+              and financial health using ratio-based interpretation and market context.
+            </p>
+            <span class="project-tag">Analysis</span>
+          </div>
+
+          <div class="project-card card fade-up">
+            <div class="card-icon">📈</div>
+            <h3>Fundamental and Technical Market Research</h3>
+            <p>
+              Explored market behavior using basic technical indicators and fundamental analysis concepts to evaluate
+              investment potential and market direction.
+            </p>
+            <span class="project-tag">Market Research</span>
+          </div>
+
+          <div class="project-card card fade-up">
+            <div class="card-icon">💰</div>
+            <h3>Mutual Fund and Wealth Planning Learning Project</h3>
+            <p>
+              Studied mutual fund structures, investor goals, and wealth planning concepts to understand better
+              personal finance strategies and advisory value.
+            </p>
+            <span class="project-tag">Wealth Planning</span>
+          </div>
+
+          <div class="project-card card fade-up">
+            <div class="card-icon">🧠</div>
+            <h3>Consumer Behaviour Insights</h3>
+            <p>
+              Completed coursework from IIT Kharagpur on consumer behaviour, helping connect financial decisions
+              with customer psychology and decision-making patterns.
+            </p>
+            <span class="project-tag">Behavioral Finance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Skills</div>
+        <h2 class="section-title fade-up">Core skills and tools</h2>
+        <p class="section-subtitle fade-up">
+          A blend of finance knowledge, analytical understanding, and presentation skills.
+        </p>
+
+        <div class="skills-grid stagger">
+          <div class="skill-card card fade-up">
+            <div class="card-icon">📊</div>
+            <h3>Finance Skills</h3>
+            <div class="skill-tags">
+              <span>Fundamental Analysis</span>
+              <span>Technical Analysis</span>
+              <span>Financial Statement Analysis</span>
+              <span>Wealth Planning</span>
+              <span>Market Analytics</span>
+            </div>
+          </div>
+
+          <div class="skill-card card fade-up">
+            <div class="card-icon">💻</div>
+            <h3>Software Skills</h3>
+            <div class="skill-tags">
+              <span>Basic Excel</span>
+              <span>PowerPoint</span>
+              <span>Presentation Skills</span>
+            </div>
+          </div>
+
+          <div class="skill-card card fade-up">
+            <div class="card-icon">🤝</div>
+            <h3>Professional Skills</h3>
+            <div class="skill-tags">
+              <span>Client Communication</span>
+              <span>Advisory Support</span>
+              <span>Structured Learning</span>
+              <span>Analytical Thinking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ACHIEVEMENTS ═══ -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Achievements</div>
+        <h2 class="section-title fade-up">Courses and certifications</h2>
+        <p class="section-subtitle fade-up">
+          These achievements reflect active learning and continued development in finance-related subjects.
+        </p>
+
+        <div class="achievement-grid stagger">
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">01</div>
+            <h3>Mutual Fund and Wealth Planning</h3>
+            <p>Completed course focused on investment products, wealth structuring, and financial planning basics.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">02</div>
+            <h3>Real Estate Management and Financing</h3>
+            <p>Learned core concepts around property financing, investment perspective, and real estate management.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">03</div>
+            <h3>Accounting and Finance for Bankers</h3>
+            <p>Built understanding of banking-related finance and practical accounting concepts.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">04</div>
+            <h3>IIT Kharagpur — Consumer Behaviour</h3>
+            <p>Studied consumer behavior principles relevant to decision-making and market understanding.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">05</div>
+            <h3>Fundamental Analysis</h3>
+            <p>Strengthened ability to evaluate companies and investments through qualitative and quantitative review.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">06</div>
+            <h3>Technical Analysis</h3>
+            <p>Learned chart-reading concepts and market trend interpretation techniques.</p>
+          </div>
+
+          <div class="achievement-card card fade-up">
+            <div class="achievement-number">07</div>
+            <h3>Financial Statement Analysis</h3>
+            <p>Developed practical understanding of reading statements to assess performance and financial strength.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="badge fade-up"><span class="badge-dot"></span> Contact</div>
+        <h2 class="section-title fade-up">Let's connect</h2>
+        <p class="section-subtitle fade-up">
+          Open to full-time finance opportunities and professional conversations.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card card fade-up">
+            <h3>Contact Information</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Phone</strong>
+                <a href="tel:8866608434">8866608434</a>
+              </div>
+              <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:bhadreshjatania@gmail.com">bhadreshjatania@gmail.com</a>
+              </div>
+              <div class="contact-item">
+                <strong>Address</strong>
+                Nageshwar Road, Near Nav Madia, Krishna Heights, 4th Floor, 401, Dwarka, Gujarat
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card card fade-up">
+            <h3>Declaration</h3>
+            <p>
+              I hereby declare that all the information provided in this portfolio is based on my resume and is true,
+              complete, and correct to the best of my knowledge and belief.
+            </p>
+            <div class="section-divider" style="margin-top: 20px;"></div>
+            <p style="margin-top: 14px; font-size: 0.9rem;">
+              <strong style="color: var(--accent-2);">Bhadresh Jataniya</strong><br/>
+              Dwarka, Gujarat
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">Bhadresh Jataniya</div>
+      <p>&copy; 2026 Bhadresh Jataniya. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile menu toggle ───
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("main section");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent = navLinks.classList.contains("open") ? "✕ Close" : "☰ Menu";
+    });
+
+    navAnchors.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰ Menu";
+      });
+    });
+
+    // ─── Scroll-triggered animations ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+
+    // ─── Active nav highlighting ───
+    const activateNav = () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navAnchors.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    };
+
+    // ─── Scroll progress bar ───
+    const scrollProgressBar = document.getElementById("scrollProgress");
+    const mainNav = document.getElementById("mainNav");
+
+    const handleScroll = () => {
+      activateNav();
+
+      // Scroll progress
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      scrollProgressBar.style.width = scrollPercent + "%";
+
+      // Nav scrolled state
+      if (scrollTop > 50) {
+        mainNav.classList.add("scrolled");
+      } else {
+        mainNav.classList.remove("scrolled");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("load", handleScroll);
+
+    // ─── Animated counters ───
+    const animateCounters = () => {
+      const counters = document.querySelectorAll(".stat-number");
+      counters.forEach(counter => {
+        if (counter.dataset.animated) return;
+
+        const rect = counter.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          counter.dataset.animated = "true";
+          const target = parseInt(counter.dataset.count);
+          const suffix = counter.dataset.suffix || "";
+          const duration = 1500;
+          const startTime = performance.now();
+
+          const update = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 4);
+            const current = Math.round(eased * target);
+            counter.textContent = current + suffix;
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            }
+          };
+          requestAnimationFrame(update);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", animateCounters, { passive: true });
+    window.addEventListener("load", () => setTimeout(animateCounters, 300));
+
+    // ─── Particle Canvas Background ───
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let mouseX = -1000;
+    let mouseY = -1000;
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.targetOpacity = this.opacity;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        // Mouse interaction
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          this.targetOpacity = 0.6;
+          this.x -= dx * 0.008;
+          this.y -= dy * 0.008;
+        } else {
+          this.targetOpacity = this.opacity;
+        }
+
+        this.opacity += (this.targetOpacity - this.opacity) * 0.05;
+
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 95, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    // Initialize particles
+    const particleCount = Math.min(80, Math.floor(window.innerWidth * 0.05));
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    const connectParticles = () => {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 120) {
+            const opacity = (1 - dist / 120) * 0.12;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(212, 175, 95, ${opacity})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    };
+
+    const animateParticles = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animateParticles);
+    };
+
+    animateParticles();
+  </script>
+</body>
+</html>
